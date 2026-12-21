@@ -1,9 +1,5 @@
-{
-  "title": "Dashboard",
-  "welcome": "Welcome back",
-  "statistics": "Statistics",
-  "recentActivity": "Recent activity",
-  "users": "Users",
-  "reports": "Reports",
-  "settings": "Settings"
+﻿{
+  "title": "Create a new quotation",
+  "welcome": "Welcome",
+  "signedInAs": "Signed in as {{email}}"
 }

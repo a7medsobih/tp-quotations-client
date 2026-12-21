@@ -1,4 +1,4 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -233,5 +233,8 @@ button {
   }
   body {
     @apply bg-background text-foreground;
+    font-family: "Cairo", sans-serif;
+    font-family: "Cairo", sans-serif;
   }
 }
+

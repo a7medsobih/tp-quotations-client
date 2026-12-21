@@ -1,16 +1,16 @@
-import { RouterProvider } from "react-router-dom";
+﻿import { RouterProvider } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { useEffect } from "react";
 import router from "./routes/router.jsx";
 
 export default function App() {
   const { i18n } = useTranslation();
-  // const {t} = useTranslation("auth") // لازم تحدد لو مقسمين ملفات الترجمة
-
-  // change dir with language at the same time.
   useEffect(() => {
-    document.dir = i18n.language === "ar" ? "rtl" : "ltr";
-  }, [i18n.language]);
+    const language = i18n.resolvedLanguage || i18n.language;
+    const isArabic = language.startsWith("ar");
+    document.documentElement.lang = isArabic ? "ar" : "en";
+    document.documentElement.dir = isArabic ? "rtl" : "ltr";
+  }, [i18n.language, i18n.resolvedLanguage]);
 
   return <RouterProvider router={router} />;
 }

@@ -1,11 +1,5 @@
-{
-  "save": "Save",
-  "cancel": "Cancel",
-  "delete": "Delete",
-  "edit": "Edit",
-  "loading": "Loading...",
-  "search": "Search",
-  "noData": "No data available",
-  "confirm": "Confirm",
-  "close": "Close"
+﻿{
+  "language": "Change language",
+  "theme": "Change theme",
+  "logout": "Sign out"
 }
