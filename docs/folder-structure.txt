@@ -1,89 +1,59 @@
-React-Template — Project Folder Structure
-==========================================
-(Vite + React + RTK + i18n + shadcn/ui)
+Frontend Project Folder Structure
+=================================
 
-React-Template/
-│
-├── docs/                              # توثيق المشروع
-│   └── folder-structure.txt           # هذا الملف — شجرة الهيكل
-│
-├── public/                            # ملفات ثابتة تُخدم كما هي (بدون bundling)
-│   ├── vite.svg
-│   └── locales/                       # ترجمات i18next (تُحمّل عبر HTTP backend)
-│       ├── ar/                        # العربية
+frontend/
+├── .env.example                         # Environment-variable template
+├── AGENTS.md                            # Frontend development instructions
+├── components.json                      # shadcn/ui CLI configuration
+├── eslint.config.js                     # ESLint flat configuration
+├── index.html                           # Vite HTML entry point
+├── jsconfig.json                        # JavaScript paths and aliases
+├── package.json                         # Scripts and package manifest
+├── package-lock.json                    # Locked dependency versions
+├── README.md                            # Setup and usage documentation
+├── vite.config.js                       # Vite configuration and aliases
+├── docs/
+│   └── folder-structure.txt             # This project-structure reference
+├── public/
+│   ├── vite.svg                         # Static Vite asset
+│   └── locales/                         # i18next translation namespaces
+│       ├── ar/
 │       │   ├── auth.json
 │       │   ├── common.json
 │       │   ├── dashboard.json
 │       │   ├── errors.json
 │       │   └── translation.json
-│       └── en/                        # الإنجليزية
+│       └── en/
 │           ├── auth.json
 │           ├── common.json
 │           ├── dashboard.json
 │           ├── errors.json
 │           └── translation.json
-│
-├── src/                               # كود التطبيق الرئيسي
-│   ├── main.jsx                       # نقطة الدخول — mount للـ React
-│   ├── App.jsx                        # الجذر: providers، router، error boundary
-│   │
-│   ├── assets/                        # صور، أيقونات، SVG
-│   │   └── react.svg
-│   │
-│   ├── components/
-│   │   ├── ErrorFallback.jsx          # واجهة الخطأ عند فشل Error Boundary
-│   │   ├── layout/                    #  Header, Sidebar, Footer, Shell
-│   │   ├── shared/                    #  مكوّنات مشتركة بين الصفحات
-│   │   └── ui/                        # مكوّنات shadcn/ui
-│   │       └── button.jsx
-│   │
-│   ├── i18n/
-│   │   └── i18n.js                      # إعداد i18next + تحميل namespaces
-│   │
-│   ├── lib/
-│   │   └── utils.js                   # أدوات مساعدة (مثل cn لـ Tailwind)
-│   │
-│   ├── pages/                         # صفحات المسارات (route-level views)
-│   │   └── HomePage.jsx
-│   │
-│   ├── routes/
-│   │   ├── router.jsx                 # تعريف React Router (createBrowserRouter)
-│   │   └── RouteError.jsx             # صفحة خطأ المسار
-│   │
-│   ├── rtk/                           # Redux Toolkit
-│   │   ├── store.js                   # configureStore
-│   │   ├── rootReducers.js            # دمج الـ reducers
-│   │   └── persist.js                 # redux-persist
-│   │
-│   ├── services/                      # طبقة API والمصادقة
-│   │   ├── api.js                     # Axios instance + interceptors
-│   │   ├── auth.storage.js            # تخزين التوكنات (localStorage)
-│   │   └── refresh.token.js           # تجديد access token
-│   │
-│   └── styles/
-│       └── globals.css                # أنماط عامة + Tailwind
-│
-├── .vscode/
-│   └── settings.json                  # إعدادات المحرر (محلي)
-│
-├── .env                               # متغيرات البيئة (لا تُرفع للـ git إن أُضيفت لـ .gitignore)
-├── .eslintrc                          # ESLint (إعداد قديم/مكمّل)
-├── .gitignore
-├── components.json                    # إعداد shadcn/ui CLI
-├── eslint.config.js                   # ESLint flat config
-├── index.html                         # HTML entry لـ Vite
-├── jsconfig.json                      # مسارات الـ alias (@ → src)
-├── package.json
-├── package-lock.json
-├── README.md
-└── vite.config.js                     # إعداد Vite + plugins + alias
-
-
-────────────────────────────────────────────────────────────────────────────
-اتفاقيات مقترحة عند التوسع
-────────────────────────────────────────────────────────────────────────────
-src/features/<name>/     → slice + components + hooks خاصة بميزة
-src/components/layout/   → AppLayout, Navbar, Sidebar
-src/components/shared/   → DataTable, Modal, Form wrappers
-src/pages/               → صفحة واحدة لكل route رئيسي
-public/locales/<lang>/   → namespace جديد = ملف JSON جديد
+└── src/
+    ├── App.jsx                           # Application root
+    ├── main.jsx                          # React entry point
+    ├── assets/
+    │   └── react.svg                     # Static React asset
+    ├── components/
+    │   ├── ErrorFallback.jsx             # Error Boundary fallback UI
+    │   └── ui/
+    │       └── button.jsx                # Shared UI button component
+    ├── i18n/
+    │   └── i18n.js                       # i18next configuration
+    ├── lib/
+    │   └── utils.js                      # Shared utility functions
+    ├── pages/
+    │   └── HomePage.jsx                  # Home page
+    ├── routes/
+    │   ├── RouteError.jsx                # Route error page
+    │   └── router.jsx                    # React Router configuration
+    ├── rtk/
+    │   ├── persist.js                    # Redux persistence configuration
+    │   ├── rootReducers.js               # Root reducer configuration
+    │   └── store.js                      # Redux store configuration
+    ├── services/
+    │   ├── api.js                        # Axios instance and interceptors
+    │   ├── auth.storage.js               # Authentication storage helpers
+    │   └── refresh.token.js               # Access-token refresh helpers
+    └── styles/
+        └── globals.css                  # Global styles and Tailwind CSS
