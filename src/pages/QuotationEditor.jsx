@@ -46,7 +46,11 @@ function QuotationEditorScreen({ id }) {
   } = editor;
 
   if (edit && saved.isPending) {
-    return <div className="p-8 text-center text-muted-foreground">{t("loading")}</div>;
+    return (
+      <div className="p-8 text-center text-muted-foreground">
+        {t("loading")}
+      </div>
+    );
   }
   if (edit && saved.isError) {
     return (
@@ -71,7 +75,7 @@ function QuotationEditorScreen({ id }) {
 
   return (
     <main className="relative min-w-0 overflow-x-clip pb-20 lg:pb-0">
-      <div className="sticky top-0 z-30 py-2">
+      <div className="sticky top-0 z-30 pb-2">
         <QuotationEditorActions
           edit={edit}
           t={t}

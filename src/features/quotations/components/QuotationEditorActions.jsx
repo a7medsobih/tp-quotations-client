@@ -47,7 +47,7 @@ export default function QuotationEditorActions({
 
   return (
     <>
-      <header className="flex min-h-[4.5rem] items-center justify-between gap-4 rounded-[0.9rem] border border-border bg-background p-3 shadow-[0_8px_24px_rgb(15_23_42_/_6%)] max-[40rem]:items-start max-[40rem]:flex-col">
+      <header className="flex min-h-[4rem] items-center justify-between gap-4 rounded-[0.9rem] border border-border bg-background p-3 shadow-[0_8px_24px_rgb(15_23_42_/_6%)] max-[40rem]:items-start max-[40rem]:flex-col">
         <div className="min-w-0">
           <p className="text-sm font-semibold">
             {t(edit ? "editQuotation" : "newQuotation")}
@@ -62,9 +62,7 @@ export default function QuotationEditorActions({
         <div className="flex flex-wrap items-center gap-2 max-[40rem]:w-full">
           <Button type="button" variant="outline" onClick={onToggleLanguage}>
             <Languages />
-            {lang === "ar"
-              ? "English"
-              : "\u0627\u0644\u0639\u0631\u0628\u064a\u0629"}
+            {lang === "ar" ? "English" : "العربية"}
           </Button>
           {downloadUrl && (
             <>

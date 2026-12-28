@@ -210,7 +210,7 @@ function PageHeader({ data, t }) {
 function PageFooter({ data, t, page, total }) {
   const company = quotationCompany[data.language];
   return (
-    <footer className="absolute inset-x-[53px] bottom-[23px] border-t border-[#dce8eb] bg-white pt-2 text-sm text-[#647985]">
+    <footer className="absolute inset-x-[53px] bottom-[23px] border-t border-[#dce8eb] bg-white pt-2 text-xs text-[#647985]">
       <div className="grid grid-cols-2 gap-x-8 gap-y-1">
         {/* Column 2 */}
         <div className="flex flex-col gap-1">
