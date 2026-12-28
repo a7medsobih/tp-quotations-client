@@ -27,3 +27,4 @@ export function useLogout() {
     onSettled: () => queryClient.setQueryData(authKey, null),
   });
 }
+

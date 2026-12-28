@@ -14,10 +14,10 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { useCurrentUser, useLogin } from "@/hooks/useAuth";
+import { useCurrentUser, useLogin } from "@/features/auth/hooks/useAuth";
 
 export default function LoginPage() {
-  const { t, i18n } = useTranslation();
+  const { t, i18n } = useTranslation(["auth", "common"]);
   const { setTheme, resolvedTheme } = useTheme();
   const location = useLocation();
   const navigate = useNavigate();
@@ -34,14 +34,14 @@ export default function LoginPage() {
     event.preventDefault();
     setValidation("");
     if (!identifier.trim() || !password) {
-      setValidation(t("auth.invalidForm"));
+      setValidation(t("invalidForm"));
       return;
     }
     try {
       await auth.mutateAsync({ email: identifier.trim(), password });
       navigate(location.state?.from?.pathname || "/", { replace: true });
     } catch {
-      toast.error(t("auth.loginFailed"));
+      toast.error(t("loginFailed"));
     }
   };
 
@@ -67,18 +67,17 @@ export default function LoginPage() {
           {resolvedTheme === "dark" ? <Sun /> : <Moon />}
         </Button>
       </div>
-      <Card className="w-full max-w-md shadow-lg">
-        <CardHeader className="space-y-2 text-center">
+      <Card className="w-full max-w-md shadow-lg py-6">
+        <CardHeader className="space-y-2 text-center pb-6">
           <div className="mx-auto grid size-12 place-items-center rounded-xl bg-primary text-primary-foreground">
             <span className="text-lg font-bold">TP</span>
           </div>
-          <CardTitle className="text-2xl">{t("auth.title")}</CardTitle>
-          <CardDescription>{t("auth.subtitle")}</CardDescription>
+          <CardTitle className="text-2xl">{t("title")}</CardTitle>
         </CardHeader>
         <CardContent>
           <form className="space-y-5" onSubmit={submit} noValidate>
             <div className="space-y-2">
-              <Label htmlFor="email">{t("auth.email")}</Label>
+              <Label htmlFor="email">{t("email")}</Label>
               <Input
                 id="email"
                 type="text"
@@ -91,7 +90,7 @@ export default function LoginPage() {
               />
             </div>
             <div className="space-y-2">
-              <Label htmlFor="password">{t("auth.password")}</Label>
+              <Label htmlFor="password">{t("password")}</Label>
               <div className="relative">
                 <Input
                   id="password"
@@ -109,9 +108,7 @@ export default function LoginPage() {
                   size="icon"
                   className="absolute end-0 top-0"
                   aria-label={
-                    showPassword
-                      ? t("auth.hidePassword")
-                      : t("auth.showPassword")
+                    showPassword ? t("hidePassword") : t("showPassword")
                   }
                   onClick={() => setShowPassword((shown) => !shown)}
                   disabled={auth.isPending}
@@ -129,7 +126,7 @@ export default function LoginPage() {
               {auth.isPending && (
                 <LoaderCircle className="size-4 animate-spin" />
               )}
-              {auth.isPending ? t("auth.signingIn") : t("auth.signIn")}
+              {auth.isPending ? t("signingIn") : t("signIn")}
             </Button>
           </form>
         </CardContent>

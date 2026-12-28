@@ -1,59 +1,71 @@
-Frontend Project Folder Structure
+﻿Frontend Project Folder Structure
 =================================
 
 frontend/
-├── .env.example                         # Environment-variable template
-├── AGENTS.md                            # Frontend development instructions
-├── components.json                      # shadcn/ui CLI configuration
-├── eslint.config.js                     # ESLint flat configuration
-├── index.html                           # Vite HTML entry point
-├── jsconfig.json                        # JavaScript paths and aliases
-├── package.json                         # Scripts and package manifest
-├── package-lock.json                    # Locked dependency versions
-├── README.md                            # Setup and usage documentation
-├── vite.config.js                       # Vite configuration and aliases
-├── docs/
-│   └── folder-structure.txt             # This project-structure reference
-├── public/
-│   ├── vite.svg                         # Static Vite asset
-│   └── locales/                         # i18next translation namespaces
-│       ├── ar/
-│       │   ├── auth.json
-│       │   ├── common.json
-│       │   ├── dashboard.json
-│       │   ├── errors.json
-│       │   └── translation.json
-│       └── en/
-│           ├── auth.json
-│           ├── common.json
-│           ├── dashboard.json
-│           ├── errors.json
-│           └── translation.json
-└── src/
-    ├── App.jsx                           # Application root
-    ├── main.jsx                          # React entry point
-    ├── assets/
-    │   └── react.svg                     # Static React asset
-    ├── components/
-    │   ├── ErrorFallback.jsx             # Error Boundary fallback UI
-    │   └── ui/
-    │       └── button.jsx                # Shared UI button component
-    ├── i18n/
-    │   └── i18n.js                       # i18next configuration
-    ├── lib/
-    │   └── utils.js                      # Shared utility functions
-    ├── pages/
-    │   └── HomePage.jsx                  # Home page
-    ├── routes/
-    │   ├── RouteError.jsx                # Route error page
-    │   └── router.jsx                    # React Router configuration
-    ├── rtk/
-    │   ├── persist.js                    # Redux persistence configuration
-    │   ├── rootReducers.js               # Root reducer configuration
-    │   └── store.js                      # Redux store configuration
-    ├── services/
-    │   ├── api.js                        # Axios instance and interceptors
-    │   ├── auth.storage.js               # Authentication storage helpers
-    │   └── refresh.token.js               # Access-token refresh helpers
-    └── styles/
-        └── globals.css                  # Global styles and Tailwind CSS
+|-- AGENTS.md
+|-- components.json
+|-- eslint.config.js
+|-- index.html
+|-- jsconfig.json
+|-- package.json
+|-- package-lock.json
+|-- vite.config.js
+|-- docs/
+|   `-- folder-structure.txt
+|-- public/
+|   `-- locales/
+|       |-- ar/
+|       `-- en/
+`-- src/
+    |-- App.jsx
+    |-- main.jsx
+    |-- assets/
+    |-- components/
+    |   |-- AppLayout.jsx
+    |   |-- ErrorFallback.jsx
+    |   |-- quotation/
+    |   |   |-- QuotationDocument.jsx
+    |   |   `-- quotation-document.css
+    |   `-- ui/                         # Shared shadcn-style UI primitives
+    |-- features/
+    |   |-- auth/
+    |   |   |-- components/
+    |   |   |   `-- ProtectedRoute.jsx
+    |   |   |-- hooks/
+    |   |   |   `-- useAuth.js
+    |   |   `-- pages/
+    |   |       `-- LoginPage.jsx
+    |   `-- quotations/
+    |       |-- components/
+    |       |   |-- QuotationEditorFields.jsx
+    |       |   |-- QuotationForm.jsx
+    |       |   `-- QuotationPreview.jsx
+    |       |-- hooks/
+    |       |   `-- useDebouncedValue.js
+    |       |-- schemas/
+    |       |   `-- quotationSchema.js
+    |       `-- services/
+    |           `-- quotationService.js
+    |-- hooks/
+    |-- i18n/
+    |   `-- i18n.js
+    |-- lib/
+    |   `-- utils.js
+    |-- pages/
+    |   |-- HomePage.jsx
+    |   |-- dev/
+    |   |   `-- QuotationDocumentPreview.jsx
+    |   `-- quotations/
+    |       `-- QuotationEditor.jsx
+    |-- providers/
+    |   `-- AppProviders.jsx
+    |-- routes/
+    |   |-- RouteError.jsx
+    |   `-- router.jsx
+    |-- services/
+    |   `-- api.js                    # Axios; sends HttpOnly cookies with requests
+    `-- styles/
+        `-- globals.css
+
+Authentication uses the backend session cookie through Axios withCredentials. No JWT local-storage helper, refresh-token module, Redux store, or persistence layer exists in the frontend.
+

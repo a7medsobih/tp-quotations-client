@@ -1,0 +1,22 @@
+@page {
+  size: A4;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+  }
+
+  .quotation-document-page.quotation-document-page {
+    width: 210mm;
+    height: 297mm;
+  }
+
+  .quotation-document-page {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

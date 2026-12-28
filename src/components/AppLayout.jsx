@@ -2,13 +2,12 @@ import { useTranslation } from "react-i18next";
 import { useTheme } from "next-themes";
 import { Languages, LogOut, Moon, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useCurrentUser, useLogout } from "@/hooks/useAuth";
+import { useCurrentUser, useLogout } from "@/features/auth/hooks/useAuth";
+import QuotationEditor from "@/pages/QuotationEditor";
 
 export default function AppLayout() {
   const { t, i18n } = useTranslation(["dashboard", "common", "quotation"]);
-  const navigate = useNavigate();
   const { setTheme, resolvedTheme } = useTheme();
   const { data: user } = useCurrentUser();
   const logout = useLogout();
@@ -61,22 +60,8 @@ export default function AppLayout() {
           </div>
         </div>
       </header>
-      <main className="mx-auto max-w-8xl p-4 py-8 sm:p-8">
-        <div className="mb-4 flex justify-end">
-          <Button variant="outline" onClick={() => navigate("/quotation-template-preview")}>
-            {t("preview", { ns: "quotation" })}
-          </Button>
-        </div>
-        <Card>
-          <CardHeader>
-            <CardTitle>{t("welcome")}</CardTitle>
-          </CardHeader>
-          <CardContent>
-            <p className="text-sm text-muted-foreground">
-              {t("signedInAs", { email: user?.email })}
-            </p>
-          </CardContent>
-        </Card>
+      <main className="mx-auto max-w-8xl px-4 py-2 ">
+        <QuotationEditor />
       </main>
     </div>
   );
