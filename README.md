@@ -1,5 +1,12 @@
 # React + Vite
 
+## Vercel deployment
+
+Set this repository as the Vercel project's root directory and set
+`VITE_API_URL` to the backend deployment URL, ending in `/api/v1` (for example,
+`https://your-backend.vercel.app/api/v1`). Vite embeds this value at build time,
+so create a new deployment after changing it.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:

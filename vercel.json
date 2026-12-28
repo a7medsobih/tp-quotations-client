@@ -1,13 +1,12 @@
 {
-  "headers": [
+  "rewrites": [
     {
-      "source": "/assets/(.*)",
-      "headers": [
-        {
-          "key": "Access-Control-Allow-Origin",
-          "value": "*"
-        }
-      ]
+      "source": "/login",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/quotations/:path*",
+      "destination": "/index.html"
     }
   ]
 }
