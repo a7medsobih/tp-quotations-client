@@ -210,28 +210,34 @@ function PageHeader({ data, t }) {
 function PageFooter({ data, t, page, total }) {
   const company = quotationCompany[data.language];
   return (
-    <footer className="absolute inset-x-[53px] bottom-[23px] border-t border-[#dce8eb] bg-white pt-2 text-[8px] text-[#647985]">
-      <div className="flex justify-between gap-3">
-        <span dir="ltr">{company.phones}</span>
-        <a
-          className="text-[#22c7d5] no-underline"
-          href={`mailto:${company.email}`}
-        >
-          {company.email}
-        </a>
-        <a
-          className="text-[#22c7d5] no-underline"
-          href={`https://${company.website}`}
-          dir="ltr"
-        >
-          {company.website}
-        </a>
+    <footer className="absolute inset-x-[53px] bottom-[23px] border-t border-[#dce8eb] bg-white pt-2 text-sm text-[#647985]">
+      <div className="grid grid-cols-2 gap-x-8 gap-y-1">
+        {/* Column 2 */}
+        <div className="flex flex-col gap-1">
+          <span>{company.branch}</span>
+          <span>{company.showroom}</span>
+        </div>
+
+        <div className="flex flex-col gap-1">
+          <span dir="ltr">{company.phones}</span>
+          <a
+            className="text-[#22c7d5] no-underline"
+            href={`mailto:${company.email}`}
+            dir="ltr"
+          >
+            {company.email}
+          </a>
+          <a
+            className="text-[#22c7d5] no-underline"
+            href={`https://${company.website}`}
+            dir="ltr"
+          >
+            {company.website}
+          </a>
+        </div>
       </div>
-      <div className="mt-1 flex justify-between gap-3">
-        <span>{company.branch}</span>
-        <span>{company.showroom}</span>
-      </div>
-      <small className="mt-1 block text-center">
+
+      <small className="mt-2 block text-center">
         {t("page", { page, total })}
       </small>
     </footer>
@@ -262,9 +268,14 @@ function CustomerBlock({ block, t }) {
   return (
     <div className="grid grid-cols-3 border border-[#d7e8eb] text-[9pt]">
       {block.fields.map(({ labelKey, text }) => (
-        <div key={labelKey} className="grid min-w-0 content-start gap-1 border-e border-[#d7e8eb] px-2 py-1.5 last:border-e-0">
+        <div
+          key={labelKey}
+          className="grid min-w-0 content-start gap-1 border-e border-[#d7e8eb] px-2 py-1.5 last:border-e-0"
+        >
           <small className="text-[8pt] text-[#647985]">{t(labelKey)}</small>
-          <strong className="break-words"><Bdi>{text}</Bdi></strong>
+          <strong className="break-words">
+            <Bdi>{text}</Bdi>
+          </strong>
         </div>
       ))}
     </div>
