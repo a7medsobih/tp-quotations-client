@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import api from "@/services/api";
+import api, { clearAccessToken, saveAccessToken } from "@/services/api";
 
 const authKey = ["auth", "me"];
 
@@ -15,8 +15,11 @@ export function useCurrentUser(options = {}) {
 export function useLogin() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: async (credentials) => (await api.post("/auth/login", credentials)).data.data.user,
-    onSuccess: (user) => queryClient.setQueryData(authKey, user),
+    mutationFn: async (credentials) => (await api.post("/auth/login", credentials)).data.data,
+    onSuccess: ({ user, token }) => {
+      saveAccessToken(token);
+      queryClient.setQueryData(authKey, user);
+    },
   });
 }
 
@@ -24,7 +27,10 @@ export function useLogout() {
   const queryClient = useQueryClient();
   return useMutation({
     mutationFn: () => api.post("/auth/logout"),
-    onSettled: () => queryClient.setQueryData(authKey, null),
+    onSettled: () => {
+      clearAccessToken();
+      queryClient.setQueryData(authKey, null);
+    },
   });
 }
 
