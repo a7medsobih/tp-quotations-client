@@ -224,6 +224,8 @@ function PageFooter({ data, t, page, total }) {
             className="text-[#22c7d5] no-underline"
             href={`mailto:${company.email}`}
             dir="ltr"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {company.email}
           </a>
@@ -231,6 +233,8 @@ function PageFooter({ data, t, page, total }) {
             className="text-[#22c7d5] no-underline"
             href={`https://${company.website}`}
             dir="ltr"
+            target="_blank"
+            rel="noopener noreferrer"
           >
             {company.website}
           </a>
@@ -403,11 +407,11 @@ function ApprovalBlock({ data, t }) {
             {t("approvalRole")}
           </small>
         </div>
-        <div className="flex items-center justify-center bg-[#eaf6f8] p-2">
+        <div className="flex items-center justify-center bg-[#eaf6f8] ">
           <img
             src="/Signature.png"
             alt={t("signatureAlt")}
-            className="h-[76px] w-[181px] object-contain"
+            className="h-[76px]   object-contain"
           />
         </div>
       </div>
